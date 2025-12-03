@@ -228,46 +228,156 @@ public class color extends JFrame {
         lab2.setBounds(380, 260, 300, 70);
         lab2.setFont(new Font("", Font.BOLD, 15));
 
-        this.setTitle("生成奇奇怪怪的图片吧 by 零殇");
+        this.setTitle("图片处理工具 - 功能丰富的图像编辑软件");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1640, 1000);
         setLayout(null);
 
+        // 创建核心功能标签页
+        JTabbedPane coreTabbedPane = new JTabbedPane();
+        coreTabbedPane.setBounds(1000, 200, 600, 600);
+        
+        // 创建上部分子标签页（颜色替换计算方式）
+        JTabbedPane colorCalcTabbedPane = new JTabbedPane();
+        
+        // RGB范围替换子标签页
+        JPanel rgbRangePanel = new JPanel();
+        rgbRangePanel.setLayout(null);
+        JLabel rgbRangeLabel = new JLabel("RGB范围替换");
+        rgbRangeLabel.setFont(new Font("", Font.BOLD, 18));
+        rgbRangeLabel.setBounds(20, 20, 200, 30);
+        rgbRangePanel.add(rgbRangeLabel);
+        
+        JLabel rgbDescLabel = new JLabel("根据RGB值范围进行颜色替换");
+        rgbDescLabel.setToolTipText("设置RGB值的起始和结束范围，在范围内的颜色将被替换");
+        rgbDescLabel.setBounds(20, 50, 300, 20);
+        rgbRangePanel.add(rgbDescLabel);
+        
+        // 差值范围替换子标签页
+        JPanel deltaRangePanel = new JPanel();
+        deltaRangePanel.setLayout(null);
+        JLabel deltaRangeLabel = new JLabel("差值范围替换");
+        deltaRangeLabel.setFont(new Font("", Font.BOLD, 18));
+        deltaRangeLabel.setBounds(20, 20, 200, 30);
+        deltaRangePanel.add(deltaRangeLabel);
+        
+        JLabel deltaDescLabel = new JLabel("根据颜色差值进行颜色替换");
+        deltaDescLabel.setToolTipText("设置颜色差值范围，与目标颜色差值在范围内的颜色将被替换");
+        deltaDescLabel.setBounds(20, 50, 300, 20);
+        deltaRangePanel.add(deltaDescLabel);
+        
+        colorCalcTabbedPane.addTab("RGB范围替换", rgbRangePanel);
+        colorCalcTabbedPane.addTab("差值范围替换", deltaRangePanel);
+        
+        // 创建下部分子标签页（替换模式）
+        JTabbedPane replaceModeTabbedPane = new JTabbedPane();
+        
+        // 基础处理子标签页
+        JPanel basicProcessPanel = new JPanel();
+        basicProcessPanel.setLayout(null);
+        JLabel basicProcessLabel = new JLabel("基础处理");
+        basicProcessLabel.setFont(new Font("", Font.BOLD, 18));
+        basicProcessLabel.setBounds(20, 20, 200, 30);
+        basicProcessPanel.add(basicProcessLabel);
+        
+        JLabel basicDescLabel = new JLabel("基本的图片处理功能");
+        basicDescLabel.setToolTipText("包括色彩调整、亮度调整、对比度调整等基础功能");
+        basicDescLabel.setBounds(20, 50, 300, 20);
+        basicProcessPanel.add(basicDescLabel);
+        
+        // 自动描线子标签页
+        JPanel autoLinePanel = new JPanel();
+        autoLinePanel.setLayout(null);
+        JLabel autoLineLabel = new JLabel("自动描线绘图");
+        autoLineLabel.setFont(new Font("", Font.BOLD, 18));
+        autoLineLabel.setBounds(20, 20, 200, 30);
+        autoLinePanel.add(autoLineLabel);
+        
+        JLabel autoLineDescLabel = new JLabel("自动检测图像边缘并进行描线处理");
+        autoLineDescLabel.setToolTipText("自动识别图像边缘并生成描线效果，可调节处理速度和描边模式");
+        autoLineDescLabel.setBounds(20, 50, 300, 20);
+        autoLinePanel.add(autoLineDescLabel);
+        
+        // 添加处理速度滑块
+        JLabel speedLabel = new JLabel("处理速度：");
+        speedLabel.setBounds(20, 80, 100, 20);
+        autoLinePanel.add(speedLabel);
+        
+        JSlider speedSlider = new JSlider(1, 10, 5);
+        speedSlider.setBounds(120, 80, 200, 20);
+        speedSlider.setPaintLabels(true);
+        speedSlider.setPaintTicks(true);
+        speedSlider.setMajorTickSpacing(1);
+        speedSlider.setToolTipText("调节处理速度，1为最慢，10为最快");
+        autoLinePanel.add(speedSlider);
+        
+        // 添加黑色描边模式选择
+        JLabel strokeModeLabel = new JLabel("描边模式：");
+        strokeModeLabel.setBounds(20, 110, 100, 20);
+        autoLinePanel.add(strokeModeLabel);
+        
+        String[] strokeModes = {"仅最近的", "根据旁边8格的", "1的反转", "2的反转", "综合模式"};
+        JComboBox<String> strokeModeCombo = new JComboBox<>(strokeModes);
+        strokeModeCombo.setBounds(120, 110, 150, 25);
+        strokeModeCombo.setToolTipText("选择不同的描边算法模式");
+        autoLinePanel.add(strokeModeCombo);
+        
+        replaceModeTabbedPane.addTab("基础处理", basicProcessPanel);
+        replaceModeTabbedPane.addTab("自动描线", autoLinePanel);
+        
+        // 将子标签页添加到核心功能标签页
+        coreTabbedPane.addTab("颜色替换计算方式", colorCalcTabbedPane);
+        coreTabbedPane.addTab("替换模式", replaceModeTabbedPane);
+
         auto1 = new JRadioButton("使用自动生成的数据", false);
         auto1.setBounds(112, 60, 200, 60);
+        auto1.setToolTipText("自动计算最佳参数值");
         auto2 = new JRadioButton("使用自动生成的数据", false);
         auto2.setBounds(112, 260, 200, 60);
+        auto2.setToolTipText("自动计算最佳参数值");
         removeBlackWhite = new JRadioButton("移除灰色斑", false);
         removeBlackWhite.setBounds(52, 500, 360, 40);
+        removeBlackWhite.setToolTipText("移除图片中的灰色斑点");
         removeBilibili = new JRadioButton("移除右上角'Bilibili'", false);
         removeBilibili.setBounds(52, 460, 260, 40);
+        removeBilibili.setToolTipText("移除图片右上角的Bilibili水印");
         onlyBlackAndWhite = new JRadioButton("使图片以黑白展示", false);
         onlyBlackAndWhite.setBounds(82, 480, 330, 40);
+        onlyBlackAndWhite.setToolTipText("将图片转换为黑白模式");
         blackFirst = new JRadioButton("暗色边缘优先去除", false);
         blackFirst.setBounds(52, 405, 200, 40);
+        blackFirst.setToolTipText("优先处理暗色区域的边缘");
         removeForeground = new JRadioButton("移除前景色", false);
         removeForeground.setBounds(52, 530, 360, 40);
+        removeForeground.setToolTipText("移除图片的前景色");
         similar = new JRadioButton("仅对近似色模糊", true);
         similar.setBounds(432, 510, 360, 40);
+        similar.setToolTipText("仅对颜色相似的区域进行模糊处理");
         twoDimensionCode = new JRadioButton("加入 n*79*79 二维码（仅黑白模式使用）", false);
         twoDimensionCode.setBounds(20, 20, 360, 40);
+        twoDimensionCode.setToolTipText("在图片中添加二维码，仅在黑白模式下有效");
 
         contract = new JRadioButton("生成对比图", true);
         contract.setBounds(20, 350, 360, 40);
+        contract.setToolTipText("生成原始图片和处理后图片的对比图");
 
         colorLimit = new JRadioButton("限制图片颜色数量", false);
         colorLimit.setBounds(320, 20, 360, 40);
+        colorLimit.setToolTipText("限制图片中使用的颜色数量");
 
         lightsPoly2D = new JRadioButton("光的波粒二象性（仅非黑白模式使用）    每一帧移动速度（-100~100）", false);
         lightsPoly2D.setBounds(20, 80, 430, 40);
+        lightsPoly2D.setToolTipText("模拟光的波粒二象性效果，仅在非黑白模式下有效");
 
         JLabel fill = new JLabel("   补帧率（预期帧数/原本帧数）(可输入小数)");
         fill.setBounds(20, 180, 630, 40);
         fill.setFont(new Font("", Font.BOLD, 20));
+        fill.setToolTipText("设置补帧率，用于处理视频序列图片");
 
         JLabel pixel = new JLabel("   像素化图片（n*n格合并为一格）（1-10）");
         pixel.setBounds(20, 280, 630, 40);
         pixel.setFont(new Font("", Font.BOLD, 20));
+        pixel.setToolTipText("将图片像素化，n为合并的像素格数");
 
 
         JPanel panel4th = new JPanel();
@@ -301,10 +411,11 @@ public class color extends JFrame {
         panel2nd.setLayout(null);
         panel2nd.add(onlyBlackAndWhite);
 
-        tabbedPane.addTab("边缘", null, panel1st, "");
-        tabbedPane.addTab("基础", null, panel2nd, "");
-        tabbedPane.addTab("色彩提取器", null, panel3rd, "");
-        tabbedPane.addTab("其他", null, panel4th, "");
+        tabbedPane.addTab("边缘", null, panel1st, "边缘检测和处理功能");
+        tabbedPane.addTab("基础", null, panel2nd, "基础图片处理功能");
+        tabbedPane.addTab("色彩提取器", null, panel3rd, "颜色提取和替换功能");
+        tabbedPane.addTab("其他", null, panel4th, "其他特殊功能");
+        tabbedPane.addTab("核心功能", null, coreTabbedPane, "核心的图片处理功能");
         tabbedPane.setBounds(1000, 200, 600, 600);
 
 
@@ -626,8 +737,19 @@ public class color extends JFrame {
 
     private void initImg(File file) {
         try {
+            if (file == null || !file.exists() || !file.isFile()) {
+                JOptionPane.showMessageDialog(null, "无效的图片文件路径", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
             img2 = ImageIO.read(file);
             img = ImageIO.read(file);
+            
+            if (img == null || img2 == null) {
+                JOptionPane.showMessageDialog(null, "无法读取图片文件，请检查文件格式是否正确", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
             if (times <= fillFrame) {
                 img1 = ImageIO.read(file);
                 imgLast = img1;
@@ -635,13 +757,95 @@ public class color extends JFrame {
                 imgLast = img1;
                 img1 = ImageIO.read(file);
             }
+            
+            if (img1 == null) {
+                JOptionPane.showMessageDialog(null, "无法读取图片文件", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            // 检查并调整窗口大小以适应屏幕分辨率
+            checkScreenResolution();
+            
         } catch (IOException e) {
-            if (times <= 1)
-                JOptionPane.showMessageDialog(null, "图片丢失");
-            else
-                JOptionPane.showMessageDialog(null, "成功生成");
+            String errorMessage = "读取图片文件时发生错误: " + e.getMessage();
+            JOptionPane.showMessageDialog(null, errorMessage, "错误", JOptionPane.ERROR_MESSAGE);
+            if (times <= 1) {
+                stop = true;
+            } else {
+                JOptionPane.showMessageDialog(null, "已成功生成部分图片", "提示", JOptionPane.INFORMATION_MESSAGE);
+                stop = true;
+            }
+        } catch (Exception e) {
+            String errorMessage = "初始化图片时发生意外错误: " + e.getMessage();
+            JOptionPane.showMessageDialog(null, errorMessage, "错误", JOptionPane.ERROR_MESSAGE);
             stop = true;
         }
+    }
+    
+    /**
+     * 检查屏幕分辨率并调整窗口大小以避免UI溢出
+     */
+    private void checkScreenResolution() {
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int screenWidth = (int) screenSize.getWidth();
+        int screenHeight = (int) screenSize.getHeight();
+        
+        // 如果屏幕分辨率低于1640x1000，调整窗口大小
+        if (screenWidth < 1640 || screenHeight < 1000) {
+            int newWidth = Math.min(1640, screenWidth - 100); // 留出100像素的边距
+            int newHeight = Math.min(1000, screenHeight - 100);
+            
+            this.setSize(newWidth, newHeight);
+            
+            // 调整组件位置以适应新的窗口大小
+            adjustComponentsForResolution(newWidth, newHeight);
+            
+            // 显示低分辨率提示
+            String message = String.format(
+                "检测到您的屏幕分辨率为 %dx%d，低于推荐的 1640x1000。\n"
+                + "窗口已自动调整为 %dx%d 以适应您的屏幕。\n"
+                + "部分功能可能无法正常显示，建议使用更高分辨率的显示器。",
+                screenWidth, screenHeight, newWidth, newHeight
+            );
+            JOptionPane.showMessageDialog(null, message, "低分辨率提示", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+    
+    /**
+     * 根据新的窗口大小调整组件位置
+     * @param newWidth 新的窗口宽度
+     * @param newHeight 新的窗口高度
+     */
+    private void adjustComponentsForResolution(int newWidth, int newHeight) {
+        // 调整标签页位置
+        int tabbedPaneX = Math.max(1000, newWidth - 650); // 确保标签页有足够的空间
+        int tabbedPaneY = 200;
+        int tabbedPaneWidth = Math.min(600, newWidth - tabbedPaneX - 50);
+        int tabbedPaneHeight = Math.min(600, newHeight - tabbedPaneY - 100);
+        tabbedPane.setBounds(tabbedPaneX, tabbedPaneY, tabbedPaneWidth, tabbedPaneHeight);
+        
+        // 调整图片预览区域
+        int panelWidth = Math.min(960, tabbedPaneX - 50);
+        int panelHeight = Math.min(540, tabbedPaneY - 50);
+        panel.setBounds(20, 20, panelWidth, panelHeight);
+        
+        // 调整底部预览区域
+        int panel1Y = tabbedPaneY + tabbedPaneHeight + 20;
+        int panel1Width = Math.min(580, tabbedPaneX - 100);
+        int panel1Height = Math.min(320, newHeight - panel1Y - 50);
+        panel1.setBounds(80, panel1Y, panel1Width, panel1Height);
+        
+        // 调整按钮位置
+        int buttonY = 70;
+        int buttonWidth = 120;
+        int buttonHeight = 60;
+        
+        load.setBounds(tabbedPaneX + 20, buttonY, buttonWidth, buttonHeight);
+        Cal.setBounds(tabbedPaneX + buttonWidth + 40, buttonY, buttonWidth + 10, buttonHeight);
+        Cal1.setBounds(tabbedPaneX + buttonWidth * 2 + 70, buttonY, buttonWidth + 30, buttonHeight);
+        
+        // 调整转换按钮位置
+        change.setBounds(tabbedPaneX - 250, panel1Y + panel1Height + 20, 200, 60);
     }
 
     /**
@@ -896,6 +1100,7 @@ public class color extends JFrame {
      * 处理图片
      */
     private void processImg(int changeValue, int moveValue, int light, int n4, int n5, int n6, int n7, int n8, int n9, int n10, int n11) {
+        try {
 
 
         double a[][][] = new double[img1.getWidth()][img1.getHeight()][4];//0---value;1----red;2---green;3--blue
@@ -1421,24 +1626,38 @@ public class color extends JFrame {
          *
          * */
         if (colorChange.isSelected()) {
-            int rr1 = Integer.parseInt(r1.getText()), rr2 = Integer.parseInt(r2.getText());
-            int gg1 = Integer.parseInt(g1.getText()), gg2 = Integer.parseInt(g2.getText());
-            int bb1 = Integer.parseInt(b1.getText()), bb2 = Integer.parseInt(b2.getText());
-            int rg11 = Integer.parseInt(rg1.getText()), rg12 = Integer.parseInt(rg2.getText());
-            int gb11 = Integer.parseInt(gb1.getText()), gb12 = Integer.parseInt(gb2.getText());
-            int R = op.getColor().getRed() - (rr1 + rr2) / 2;
-            int G = op.getColor().getGreen() - (gg1 + gg2) / 2;
-            int B = op.getColor().getBlue() - (bb1 + bb2) / 2;
-            for (int x = 0; x < img1.getWidth(); x++) {
-                for (int y = 0; y < img1.getHeight(); y++) {
-                    if (a[x][y][1] <= rr2 && a[x][y][1] >= rr1 && a[x][y][2] <= gg2 && a[x][y][2] >= gg1 && a[x][y][3] <= bb2 && a[x][y][3] >= bb1) {
-                        if ((a[x][y][1] - a[x][y][2]) <= rg12 && (a[x][y][1] - a[x][y][2]) >= rg11 && (a[x][y][2] - a[x][y][3]) <= gb12 && (a[x][y][2] - a[x][y][3]) >= gb11) {
-                            a[x][y][1] += R;
-                            a[x][y][2] += G;
-                            a[x][y][3] += B;
+            try {
+                int rr1 = Integer.parseInt(r1.getText()), rr2 = Integer.parseInt(r2.getText());
+                int gg1 = Integer.parseInt(g1.getText()), gg2 = Integer.parseInt(g2.getText());
+                int bb1 = Integer.parseInt(b1.getText()), bb2 = Integer.parseInt(b2.getText());
+                int rg11 = Integer.parseInt(rg1.getText()), rg12 = Integer.parseInt(rg2.getText());
+                int gb11 = Integer.parseInt(gb1.getText()), gb12 = Integer.parseInt(gb2.getText());
+                
+                // 验证颜色值范围
+                if (rr1 < 0 || rr1 > 255 || rr2 < 0 || rr2 > 255 || 
+                    gg1 < 0 || gg1 > 255 || gg2 < 0 || gg2 > 255 || 
+                    bb1 < 0 || bb1 > 255 || bb2 < 0 || bb2 > 255) {
+                    JOptionPane.showMessageDialog(null, "颜色值必须在0-255之间", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
+                int R = op.getColor().getRed() - (rr1 + rr2) / 2;
+                int G = op.getColor().getGreen() - (gg1 + gg2) / 2;
+                int B = op.getColor().getBlue() - (bb1 + bb2) / 2;
+                for (int x = 0; x < img1.getWidth(); x++) {
+                    for (int y = 0; y < img1.getHeight(); y++) {
+                        if (a[x][y][1] <= rr2 && a[x][y][1] >= rr1 && a[x][y][2] <= gg2 && a[x][y][2] >= gg1 && a[x][y][3] <= bb2 && a[x][y][3] >= bb1) {
+                            if ((a[x][y][1] - a[x][y][2]) <= rg12 && (a[x][y][1] - a[x][y][2]) >= rg11 && (a[x][y][2] - a[x][y][3]) <= gb12 && (a[x][y][2] - a[x][y][3]) >= gb11) {
+                                a[x][y][1] += R;
+                                a[x][y][2] += G;
+                                a[x][y][3] += B;
+                            }
                         }
                     }
                 }
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "颜色值格式错误，请输入有效的整数。", "错误", JOptionPane.ERROR_MESSAGE);
+                throw e; // 重新抛出异常，让上层处理
             }
         }
 /**
@@ -1621,57 +1840,142 @@ public class color extends JFrame {
         }
 
         if (contract.isSelected()) {
+            // 检查img2是否为空
+            if (img2 == null) {
+                JOptionPane.showMessageDialog(null, "img2为空，无法进行收缩操作。", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            // 检查图片尺寸是否有效
+            if (img1.getWidth() < 2 || img1.getHeight() < 2) {
+                JOptionPane.showMessageDialog(null, "图片尺寸太小，无法进行收缩操作。", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
             for (int x = 0; x < img1.getWidth() / 2; x++) {
                 for (int y = 0; y < img1.getHeight() / 2; y++) {
-                    img2.setRGB(x, y, img1.getRGB(2 * x, 2 * y));
+                    // 确保不会越界
+                    if (x < img2.getWidth() && y < img2.getHeight() && 2 * x < img1.getWidth() && 2 * y < img1.getHeight()) {
+                        img2.setRGB(x, y, img1.getRGB(2 * x, 2 * y));
+                    }
                 }
             }
             for (int x = img1.getWidth() / 2; x < img1.getWidth(); x++) {
                 for (int y = 0; y < img1.getHeight() / 2; y++) {
-                    img2.setRGB(x, y, new Color(0, 0, 0).getRGB());
+                    // 确保不会越界
+                    if (x < img2.getWidth() && y < img2.getHeight()) {
+                        img2.setRGB(x, y, new Color(0, 0, 0).getRGB());
+                    }
                 }
             }
             for (int x = 0; x < img1.getWidth() / 2; x++) {
                 for (int y = img1.getHeight() / 2; y < img1.getHeight(); y++) {
-                    img2.setRGB(x, y, new Color(0, 0, 0).getRGB());
+                    // 确保不会越界
+                    if (x < img2.getWidth() && y < img2.getHeight()) {
+                        img2.setRGB(x, y, new Color(0, 0, 0).getRGB());
+                    }
                 }
             }
             for (int x = (img1.getWidth() + 1) / 2; x < img1.getWidth(); x++) {
                 for (int y = (img1.getHeight() + 1) / 2; y < img1.getHeight(); y++) {
-                    img2.setRGB(x, y, img.getRGB((x - (width + 1) / 2) * 2, (y - (height + 1) / 2) * 2));
+                    int srcX = (x - (width + 1) / 2) * 2;
+                    int srcY = (y - (height + 1) / 2) * 2;
+                    // 确保不会越界
+                    if (x < img2.getWidth() && y < img2.getHeight() && srcX < img.getWidth() && srcY < img.getHeight() && srcX >= 0 && srcY >= 0) {
+                        img2.setRGB(x, y, img.getRGB(srcX, srcY));
+                    }
                 }
             }
             try {
+                // 检查并创建output目录
+                File outputDir = new File(System.getProperty("user.dir") + "/output");
+                if (!outputDir.exists()) {
+                    if (!outputDir.mkdirs()) {
+                        JOptionPane.showMessageDialog(null, "无法创建output目录", "错误", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                }
+                
+                // 检查img2是否为空
+                if (img2 == null) {
+                    JOptionPane.showMessageDialog(null, "img2为空，无法保存图片。", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+                
+                String fileName;
                 if (times < 10)
-                    ImageIO.write(img2, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/x000" + times + ".jpg"));
+                    fileName = "x000" + times + ".jpg";
                 else if (times < 100)
-                    ImageIO.write(img2, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/x00" + times + ".jpg"));
+                    fileName = "x00" + times + ".jpg";
                 else if (times < 1000)
-                    ImageIO.write(img2, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/x0" + times + ".jpg"));
+                    fileName = "x0" + times + ".jpg";
                 else
-                    ImageIO.write(img2, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/x" + times + ".jpg"));
+                    fileName = "x" + times + ".jpg";
+                
+                File outputFile = new File(outputDir, fileName);
+                ImageIO.write(img2, "JPEG", outputFile);
+                System.out.println("收缩图片" + times + "保存完成！");
 
             } catch (IOException e) {
+                JOptionPane.showMessageDialog(null, "保存收缩图片时发生错误: " + e.getMessage(), "错误", JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();
             }
         }
         //------------------------------------------------------------------
         try {
+            // 检查并创建output目录
+            File outputDir = new File(System.getProperty("user.dir") + "/output");
+            if (!outputDir.exists()) {
+                if (!outputDir.mkdirs()) {
+                    JOptionPane.showMessageDialog(null, "无法创建output目录", "错误", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            
+            // 检查img是否为空
+            if (img == null) {
+                JOptionPane.showMessageDialog(null, "img为空，无法保存图片。", "错误", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            
+            String fileName;
             if (times < 10)
-                ImageIO.write(img, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/000" + times + ".jpg"));
+                fileName = "000" + times + ".jpg";
             else if (times < 100)
-                ImageIO.write(img, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/00" + times + ".jpg"));
+                fileName = "00" + times + ".jpg";
             else if (times < 1000)
-                ImageIO.write(img, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/0" + times + ".jpg"));
+                fileName = "0" + times + ".jpg";
             else
-                ImageIO.write(img, "JPEG", new FileOutputStream(System.getProperty("user.dir") + "/output/" + times + ".jpg"));
+                fileName = times + ".jpg";
+            
+            File outputFile = new File(outputDir, fileName);
+            ImageIO.write(img, "JPEG", outputFile);
             System.out.println("图片" + times + "转化完成！");
         } catch (IOException e) {
+            JOptionPane.showMessageDialog(null, "保存处理后图片时发生错误: " + e.getMessage(), "错误", JOptionPane.ERROR_MESSAGE);
             e.printStackTrace();
         }
 
 
         panel.repaint();
+        
+    } catch (OutOfMemoryError e) {
+        JOptionPane.showMessageDialog(null, "内存不足，无法处理图片。请尝试使用较小的图片或增加JVM内存分配。", "错误", JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace();
+        stop = true;
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(null, "颜色值格式错误，请检查输入的数值是否正确。", "错误", JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace();
+        stop = true;
+    } catch (ArrayIndexOutOfBoundsException e) {
+        JOptionPane.showMessageDialog(null, "数组索引越界错误，可能是图片尺寸处理异常。", "错误", JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace();
+        stop = true;
+    } catch (Exception e) {
+        JOptionPane.showMessageDialog(null, "图片处理时发生意外错误: " + e.getMessage(), "错误", JOptionPane.ERROR_MESSAGE);
+        e.printStackTrace();
+        stop = true;
+    }
     }
 
     public static void main(String[] args) {
