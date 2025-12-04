@@ -25,6 +25,9 @@ import javax.swing.filechooser.FileNameExtensionFilter;
  *  */
 
 public class color extends JFrame {
+    // 分辨率适配器
+    private ResolutionAdapter resolutionAdapter;
+    
     String url = "";
     int time = 0;
     int times = 1;
@@ -93,7 +96,24 @@ public class color extends JFrame {
 
 
     public color() {
+        // 初始化分辨率适配器
+        resolutionAdapter = ResolutionAdapter.getInstance();
+        
+        // 从配置文件加载分辨率设置
+        ConfigManager configManager = ConfigManager.getInstance();
+        int savedWidth = configManager.getWindowWidth();
+        int savedHeight = configManager.getWindowHeight();
+        
         initComponent();
+        
+        // 先应用用户保存的分辨率
+        this.setSize(savedWidth, savedHeight);
+        
+        // 如果屏幕分辨率低于阈值，再进行自适应调整
+        if (resolutionAdapter.needAdapt()) {
+            resolutionAdapter.adaptFrame(this, savedWidth, savedHeight);
+        }
+        
         this.setVisible(true);
     }
 
@@ -222,15 +242,15 @@ public class color extends JFrame {
     }
 
     private void initComponent() {
-
-        lab1.setBounds(380, 60, 300, 70);
-        lab1.setFont(new Font("", Font.BOLD, 15));
-        lab2.setBounds(380, 260, 300, 70);
-        lab2.setFont(new Font("", Font.BOLD, 15));
+        // 初始化标签并应用分辨率自适应
+        lab1.setFont(resolutionAdapter.getScaledFont(new Font("", Font.BOLD, 15)));
+        resolutionAdapter.adaptComponent(lab1, 380, 60, 300, 70);
+        
+        lab2.setFont(resolutionAdapter.getScaledFont(new Font("", Font.BOLD, 15)));
+        resolutionAdapter.adaptComponent(lab2, 380, 260, 300, 70);
 
         this.setTitle("生成奇奇怪怪的图片吧 by 零殇");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1640, 1000);
         setLayout(null);
 
         auto1 = new JRadioButton("使用自动生成的数据", false);
@@ -421,6 +441,16 @@ public class color extends JFrame {
         Cal1.setBounds(1400, 70, 150, 60);
         Cal1.setFont(new Font("", Font.BOLD, 20));
         Cal1.addActionListener((e) -> clickTry());
+        
+        // 添加分辨率设置按钮
+        JButton resolutionBtn = new JButton("分辨率设置");
+        resolutionBtn.setBounds(1100, 150, 180, 50);
+        resolutionBtn.setFont(new Font("", Font.BOLD, 16));
+        resolutionBtn.addActionListener((e) -> {
+            ResolutionSettingDialog dialog = new ResolutionSettingDialog(this);
+            dialog.setVisible(true);
+        });
+        this.add(resolutionBtn);
 
         slider = new JSlider();
         slider.setValue(1);
