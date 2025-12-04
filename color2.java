@@ -42,7 +42,9 @@ import java.util.*;
  */
 
 public class color2 extends JFrame {
-
+    // 分辨率适配器
+    private ResolutionAdapter resolutionAdapter;
+    
     static double percentIMG = 1;
     //-------------------page1-----------------------------------------------------
     int absBlack = 27, //黑边缘
@@ -151,8 +153,24 @@ public class color2 extends JFrame {
     String urlNow;
 
     public color2() {
-
+        // 初始化分辨率适配器
+        resolutionAdapter = ResolutionAdapter.getInstance();
+        
+        // 从配置文件加载分辨率设置
+        ConfigManager configManager = ConfigManager.getInstance();
+        int savedWidth = configManager.getWindowWidth();
+        int savedHeight = configManager.getWindowHeight();
+        
         initComponent();
+        
+        // 先应用用户保存的分辨率
+        this.setSize(savedWidth, savedHeight);
+        
+        // 如果屏幕分辨率低于阈值，再进行自适应调整
+        if (resolutionAdapter.needAdapt()) {
+            resolutionAdapter.adaptFrame(this, savedWidth, savedHeight);
+        }
+        
         this.setVisible(true);
         this.setBackground(new Color(0, 0, 100));
         Runner1 r1 = new Runner1();
@@ -359,37 +377,51 @@ public class color2 extends JFrame {
         }
     }
 
+    /**
+     * 适配组件位置和大小的辅助方法
+     */
+    private void adaptComponent(Component component, int x, int y, int width, int height) {
+        resolutionAdapter.adaptComponent(component, x, y, width, height);
+        
+        // 适配组件的字体大小
+        if (component instanceof JComponent) {
+            JComponent jComponent = (JComponent) component;
+            Font originalFont = jComponent.getFont();
+            if (originalFont != null) {
+                jComponent.setFont(resolutionAdapter.getScaledFont(originalFont));
+            }
+        }
+    }
+    
     private void initComponent() {
-
         this.setTitle("图片二创软件 by 零殇         [1.软件免费使用，严禁二次售卖  2.使用该软件制作多张图片并发布时，请附上该软件的发布地址【比如b站视频地址】，谢谢]");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1640, 1000);
         setLayout(null);
 
 
         JPanel panel1st = new JPanel();
-        panel1st.setBounds(0, 0, 600, 700);
+        adaptComponent(panel1st, 0, 0, 600, 700);
         panel1st.setLayout(null);
         JPanel panel2nd = new JPanel();
-        panel2nd.setBounds(0, 0, 600, 700);
+        adaptComponent(panel2nd, 0, 0, 600, 700);
         panel2nd.setLayout(null);
 
         tabbedPane.addTab("自动描线绘图", null, panel1st, "");
         tabbedPane.addTab("二次元魔幻变天", null, panel2nd, "");
-        tabbedPane.setBounds(1000, 200, 600, 700);
+        adaptComponent(tabbedPane, 1000, 200, 600, 700);
 
-        tabbedPane2ColorMod.setBounds(0, 10, 600, 330);
+        adaptComponent(tabbedPane2ColorMod, 0, 10, 600, 330);
         panel2nd.add(tabbedPane2ColorMod);
-        tabbedPane2ndDown.setBounds(0, 350, 600, 340);
+        adaptComponent(tabbedPane2ndDown, 0, 350, 600, 340);
         panel2nd.add(tabbedPane2ndDown);
 
         //2nd上半部分
         JPanel panel2ndUp1 = new JPanel();
-        panel2ndUp1.setBounds(0, 0, 600, 300);
+        adaptComponent(panel2ndUp1, 0, 0, 600, 300);
         panel2ndUp1.setLayout(null);
         tabbedPane2ColorMod.addTab("计算方式1：单次替换点击周围区域", null, panel2ndUp1, "");
         JPanel panel2ndUp2 = new JPanel();
-        panel2ndUp2.setBounds(0, 0, 600, 300);
+        adaptComponent(panel2ndUp2, 0, 0, 600, 300);
         panel2ndUp2.setLayout(null);
         tabbedPane2ColorMod.addTab("计算方式2：一键替换限定颜色区域", null, panel2ndUp2, "");
 
@@ -634,6 +666,16 @@ public class color2 extends JFrame {
         Cal1.setBounds(1420, 70, 120, 60);
         Cal1.setFont(new Font("", Font.BOLD, 20));
         Cal1.addActionListener((e) -> clickTry());
+        
+        // 添加分辨率设置按钮
+        JButton resolutionBtn = new JButton("分辨率设置");
+        resolutionBtn.setBounds(1100, 150, 180, 50);
+        resolutionBtn.setFont(new Font("", Font.BOLD, 16));
+        resolutionBtn.addActionListener((e) -> {
+            ResolutionSettingDialog dialog = new ResolutionSettingDialog(this);
+            dialog.setVisible(true);
+        });
+        this.add(resolutionBtn);
 
         help.setBounds(10, 905, 86, 40);
         help.setFont(new Font("", Font.BOLD, 20));
