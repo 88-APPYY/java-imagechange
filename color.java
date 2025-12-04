@@ -1,5 +1,7 @@
 
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -12,6 +14,14 @@ import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import java.io.FileInputStream;
+import java.util.Properties;
+import javax.swing.JScrollPane;
+import javax.swing.JDialog;
+import javax.swing.BorderFactory;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.BorderLayout;
 
 /**
  *
@@ -94,6 +104,8 @@ public class color extends JFrame {
 
     public color() {
         initComponent();
+        Dimension optimalResolution = ResolutionAdapter.getOptimalResolution();
+        ResolutionAdapter.applyResolution(this, optimalResolution.width, optimalResolution.height);
         this.setVisible(true);
     }
 
@@ -108,6 +120,19 @@ public class color extends JFrame {
         begin(false);
     }
 
+    private void showResolutionSettings() {
+        ResolutionSettingsDialog dialog = new ResolutionSettingsDialog(this);
+        dialog.setCurrentResolution(this.getWidth(), this.getHeight());
+        dialog.setVisible(true);
+        
+        if (dialog.isConfirmed()) {
+            int newWidth = dialog.getNewWidth();
+            int newHeight = dialog.getNewHeight();
+            ResolutionAdapter.setResolution(newWidth, newHeight);
+            ResolutionAdapter.applyResolution(this, newWidth, newHeight);
+        }
+    }
+    
     private void begin(boolean try1) {
         int n1 = 0, n2 = 0, n3 = 0, n4 = 1, n5 = 0, n6 = 0, n7 = 0, n8 = 0, n9 = 0, n10 = 1, n11 = 1;
         try {
@@ -232,6 +257,18 @@ public class color extends JFrame {
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(1640, 1000);
         setLayout(null);
+        
+        // 添加分辨率设置按钮
+        JButton resolutionButton = new JButton("分辨率设置");
+        resolutionButton.setBounds(1250, 150, 130, 60);
+        resolutionButton.setFont(new Font("", Font.BOLD, 15));
+        resolutionButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                showResolutionSettings();
+            }
+        });
+        this.add(resolutionButton);
 
         auto1 = new JRadioButton("使用自动生成的数据", false);
         auto1.setBounds(112, 60, 200, 60);
