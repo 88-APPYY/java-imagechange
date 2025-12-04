@@ -92,8 +92,18 @@ public class color extends JFrame {
     int smooth = 0;
 
 
+    // 分辨率适配器
+    private ResolutionAdapter resolutionAdapter;
+    
     public color() {
+        // 初始化分辨率适配器
+        resolutionAdapter = ResolutionAdapter.getInstance();
+        
         initComponent();
+        
+        // 应用分辨率适配
+        resolutionAdapter.applyToFrame(this);
+        
         this.setVisible(true);
     }
 
@@ -222,67 +232,71 @@ public class color extends JFrame {
     }
 
     private void initComponent() {
-
-        lab1.setBounds(380, 60, 300, 70);
-        lab1.setFont(new Font("", Font.BOLD, 15));
-        lab2.setBounds(380, 260, 300, 70);
-        lab2.setFont(new Font("", Font.BOLD, 15));
+        // 获取缩放因子
+        double scale = resolutionAdapter.getScaleFactor();
+        
+        lab1.setBounds((int)(380 * scale), (int)(60 * scale), (int)(300 * scale), (int)(70 * scale));
+        lab1.setFont(new Font("", Font.BOLD, (int)(15 * scale)));
+        lab2.setBounds((int)(380 * scale), (int)(260 * scale), (int)(300 * scale), (int)(70 * scale));
+        lab2.setFont(new Font("", Font.BOLD, (int)(15 * scale)));
 
         this.setTitle("生成奇奇怪怪的图片吧 by 零殇");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        this.setSize(1640, 1000);
         setLayout(null);
 
         auto1 = new JRadioButton("使用自动生成的数据", false);
-        auto1.setBounds(112, 60, 200, 60);
+        resolutionAdapter.scaleComponent(auto1, 112, 60, 200, 60);
         auto2 = new JRadioButton("使用自动生成的数据", false);
-        auto2.setBounds(112, 260, 200, 60);
+        resolutionAdapter.scaleComponent(auto2, 112, 260, 200, 60);
         removeBlackWhite = new JRadioButton("移除灰色斑", false);
-        removeBlackWhite.setBounds(52, 500, 360, 40);
+        resolutionAdapter.scaleComponent(removeBlackWhite, 52, 500, 360, 40);
         removeBilibili = new JRadioButton("移除右上角'Bilibili'", false);
-        removeBilibili.setBounds(52, 460, 260, 40);
+        resolutionAdapter.scaleComponent(removeBilibili, 52, 460, 260, 40);
         onlyBlackAndWhite = new JRadioButton("使图片以黑白展示", false);
-        onlyBlackAndWhite.setBounds(82, 480, 330, 40);
+        resolutionAdapter.scaleComponent(onlyBlackAndWhite, 82, 480, 330, 40);
         blackFirst = new JRadioButton("暗色边缘优先去除", false);
-        blackFirst.setBounds(52, 405, 200, 40);
+        resolutionAdapter.scaleComponent(blackFirst, 52, 405, 200, 40);
         removeForeground = new JRadioButton("移除前景色", false);
-        removeForeground.setBounds(52, 530, 360, 40);
+        resolutionAdapter.scaleComponent(removeForeground, 52, 530, 360, 40);
         similar = new JRadioButton("仅对近似色模糊", true);
-        similar.setBounds(432, 510, 360, 40);
+        resolutionAdapter.scaleComponent(similar, 432, 510, 360, 40);
         twoDimensionCode = new JRadioButton("加入 n*79*79 二维码（仅黑白模式使用）", false);
-        twoDimensionCode.setBounds(20, 20, 360, 40);
+        resolutionAdapter.scaleComponent(twoDimensionCode, 20, 20, 360, 40);
 
         contract = new JRadioButton("生成对比图", true);
-        contract.setBounds(20, 350, 360, 40);
+        resolutionAdapter.scaleComponent(contract, 20, 350, 360, 40);
 
         colorLimit = new JRadioButton("限制图片颜色数量", false);
-        colorLimit.setBounds(320, 20, 360, 40);
+        resolutionAdapter.scaleComponent(colorLimit, 320, 20, 360, 40);
 
         lightsPoly2D = new JRadioButton("光的波粒二象性（仅非黑白模式使用）    每一帧移动速度（-100~100）", false);
-        lightsPoly2D.setBounds(20, 80, 430, 40);
+        resolutionAdapter.scaleComponent(lightsPoly2D, 20, 80, 430, 40);
 
         JLabel fill = new JLabel("   补帧率（预期帧数/原本帧数）(可输入小数)");
-        fill.setBounds(20, 180, 630, 40);
-        fill.setFont(new Font("", Font.BOLD, 20));
+        resolutionAdapter.scaleComponent(fill, 20, 180, 630, 40);
+        fill.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
 
         JLabel pixel = new JLabel("   像素化图片（n*n格合并为一格）（1-10）");
-        pixel.setBounds(20, 280, 630, 40);
-        pixel.setFont(new Font("", Font.BOLD, 20));
+        resolutionAdapter.scaleComponent(pixel, 20, 280, 630, 40);
+        pixel.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
 
 
+        int panelWidth = (int)(600 * scale);
+        int panelHeight = (int)(600 * scale);
+        
         JPanel panel4th = new JPanel();
-        panel4th.setBounds(0, 0, 600, 600);
+        panel4th.setBounds(0, 0, panelWidth, panelHeight);
         panel4th.setLayout(null);
         panel4th.add(twoDimensionCode);
         panel4th.add(contract);
         panel4th.add(lightsPoly2D);
 
         JPanel panel3rd = new JPanel();
-        panel3rd.setBounds(0, 0, 600, 600);
+        panel3rd.setBounds(0, 0, panelWidth, panelHeight);
         panel3rd.setLayout(null);
 
         JPanel panel1st = new JPanel();
-        panel1st.setBounds(0, 0, 600, 600);
+        panel1st.setBounds(0, 0, panelWidth, panelHeight);
         panel1st.setLayout(null);
         panel1st.add(auto1);
         panel1st.add(auto2);
@@ -295,9 +309,8 @@ public class color extends JFrame {
         panel1st.add(removeForeground);
         panel1st.add(similar);
 
-
         JPanel panel2nd = new JPanel();
-        panel2nd.setBounds(0, 0, 600, 600);
+        panel2nd.setBounds(0, 0, panelWidth, panelHeight);
         panel2nd.setLayout(null);
         panel2nd.add(onlyBlackAndWhite);
 
@@ -305,55 +318,68 @@ public class color extends JFrame {
         tabbedPane.addTab("基础", null, panel2nd, "");
         tabbedPane.addTab("色彩提取器", null, panel3rd, "");
         tabbedPane.addTab("其他", null, panel4th, "");
-        tabbedPane.setBounds(1000, 200, 600, 600);
+        int tabX = (int)(1000 * scale);
+        int tabY = (int)(200 * scale);
+        tabbedPane.setBounds(tabX, tabY, panelWidth, panelHeight);
 
 
         JLabel rgb1 = new JLabel("  (R-G)范围                (G-B)范围");
-        rgb1.setBounds(400, 10, 200, 50);
+        resolutionAdapter.scaleComponent(rgb1, 400, 10, 200, 50);
+        
         rg1.setText("0");
-        rg1.setBounds(400, 50, 70, 50);
-        rg1.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(rg1, 400, 50, 70, 50);
+        rg1.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         rg1.setForeground(Color.RED);
+        
         rg2.setText("0");
-        rg2.setBounds(400, 120, 70, 50);
-        rg2.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(rg2, 400, 120, 70, 50);
+        rg2.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         rg2.setForeground(Color.GREEN);
+        
         gb1.setText("0");
-        gb1.setBounds(500, 50, 70, 50);
-        gb1.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(gb1, 500, 50, 70, 50);
+        gb1.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         gb1.setForeground(Color.GREEN);
+        
         gb2.setText("0");
-        gb2.setBounds(500, 120, 70, 50);
-        gb2.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(gb2, 500, 120, 70, 50);
+        gb2.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         gb2.setForeground(Color.blue);
 
         r1.setText("0");
-        r1.setBounds(50, 50, 70, 50);
-        r1.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(r1, 50, 50, 70, 50);
+        r1.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         r1.setForeground(Color.RED);
+        
         r2.setText("0");
-        r2.setBounds(50, 120, 70, 50);
-        r2.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(r2, 50, 120, 70, 50);
+        r2.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         r2.setForeground(Color.RED);
+        
         g1.setText("0");
-        g1.setBounds(150, 50, 70, 50);
-        g1.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(g1, 150, 50, 70, 50);
+        g1.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         g1.setForeground(Color.GREEN);
+        
         g2.setText("0");
-        g2.setBounds(150, 120, 70, 50);
-        g2.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(g2, 150, 120, 70, 50);
+        g2.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         g2.setForeground(Color.GREEN);
+        
         b1.setText("0");
-        b1.setBounds(250, 50, 70, 50);
-        b1.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(b1, 250, 50, 70, 50);
+        b1.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         b1.setForeground(Color.BLUE);
+        
         b2.setText("0");
-        b2.setBounds(250, 120, 70, 50);
-        b2.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(b2, 250, 120, 70, 50);
+        b2.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         b2.setForeground(Color.BLUE);
+        
         colorChange = new JRadioButton("范围内颜色替换成调色板颜色（上面起始值，下面终值（颜色对应RGB）（0-255））", false);
-        colorChange.setBounds(20, 180, 600, 40);
-        op.setBounds(20, 250, 560, 310);
+        resolutionAdapter.scaleComponent(colorChange, 20, 180, 600, 40);
+        
+        resolutionAdapter.scaleComponent(op, 20, 250, 560, 310);
         panel3rd.add(op);
         panel3rd.add(r1);
         panel3rd.add(r2);
@@ -368,19 +394,19 @@ public class color extends JFrame {
         panel3rd.add(rgb1);
         panel3rd.add(colorChange);
 
-        Tb.setBounds(140, 360, 150, 40);
+        resolutionAdapter.scaleComponent(Tb, 140, 360, 150, 40);
         Tb.setSelectedIndex(1);
         panel1st.add(Tb);
 
-        ColorChoose.setBounds(340, 140, 150, 40);
+        resolutionAdapter.scaleComponent(ColorChoose, 340, 140, 150, 40);
         ColorChoose.setSelectedIndex(1);
         panel1st.add(ColorChoose);
 
-        ColorChoose1.setBounds(340, 190, 150, 40);
+        resolutionAdapter.scaleComponent(ColorChoose1, 340, 190, 150, 40);
         ColorChoose1.setSelectedIndex(0);
         panel1st.add(ColorChoose1);
 
-        edgeTestMethod.setBounds(30, 160, 150, 40);
+        resolutionAdapter.scaleComponent(edgeTestMethod, 30, 160, 150, 40);
         edgeTestMethod.setSelectedIndex(0);
         panel1st.add(edgeTestMethod);
 
@@ -392,7 +418,7 @@ public class color extends JFrame {
                 g2.drawImage(img1, 0, 0, this.getWidth(), this.getHeight(), null);
             }
         };
-        panel1.setBounds(80, 580, 580, 320);
+        resolutionAdapter.scaleComponent(panel1, 80, 580, 580, 320);
         panel1.setBackground(new Color(224, 224, 255));
 
         this.add(panel1);
@@ -404,23 +430,33 @@ public class color extends JFrame {
                 g2.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), null);
             }
         };
-        panel.setBounds(20, 20, 960, 540);
+        resolutionAdapter.scaleComponent(panel, 20, 20, 960, 540);
         panel.setBackground(new Color(224, 255, 224));
         this.add(panel);
 
-        load.setBounds(1100, 70, 120, 60);
-        load.setFont(new Font("", Font.BOLD, 20));
+        resolutionAdapter.scaleComponent(load, 1100, 70, 120, 60);
+        load.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
         load.addActionListener((e) -> Load());
-        change.setBounds(750, 650, 200, 60);
-        change.setFont(new Font("", Font.BOLD, 20));
+        
+        resolutionAdapter.scaleComponent(change, 750, 650, 200, 60);
+        change.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
         change.addActionListener((e) -> Change());
         this.add(change);
-        Cal.setBounds(1250, 70, 130, 60);
-        Cal.setFont(new Font("", Font.BOLD, 20));
+        
+        resolutionAdapter.scaleComponent(Cal, 1250, 70, 130, 60);
+        Cal.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
         Cal.addActionListener((e) -> click());
-        Cal1.setBounds(1400, 70, 150, 60);
-        Cal1.setFont(new Font("", Font.BOLD, 20));
+        
+        resolutionAdapter.scaleComponent(Cal1, 1400, 70, 150, 60);
+        Cal1.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
         Cal1.addActionListener((e) -> clickTry());
+        
+        // 添加分辨率设置按钮
+        JButton resolutionBtn = new JButton("分辨率设置");
+        resolutionAdapter.scaleComponent(resolutionBtn, 10, 10, 120, 40);
+        resolutionBtn.setFont(new Font("", Font.BOLD, (int)(15 * scale)));
+        resolutionBtn.addActionListener((e) -> resolutionAdapter.showResolutionSettingsDialog(this));
+        this.add(resolutionBtn);
 
         slider = new JSlider();
         slider.setValue(1);
@@ -430,10 +466,12 @@ public class color extends JFrame {
         slider.setMinorTickSpacing(5);
         Dictionary<Integer, Component> labels = new Hashtable<Integer, Component>();
         for (int i = 0; i <= 100; i += 5) {
-            labels.put(i, new JLabel("" + i));
+            JLabel label = new JLabel("" + i);
+            label.setFont(new Font("", Font.PLAIN, (int)(10 * scale)));
+            labels.put(i, label);
         }
         slider.setLabelTable(labels);
-        slider.setBounds(0, 10, 1550, 40);
+        resolutionAdapter.scaleComponent(slider, 0, 10, 1550, 40);
         slider.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent e) {
@@ -447,75 +485,82 @@ public class color extends JFrame {
 
 
         value1.setText("");
-        value1.setBounds(20, 10, 100, 40);
-        value1.setFont(new Font("", Font.BOLD, 20));
+        resolutionAdapter.scaleComponent(value1, 20, 10, 100, 40);
+        value1.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
         value1.setForeground(Color.BLACK);
 
-
         num14.setText("1");
-        num14.setBounds(450, 270, 70, 50);
-        num14.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num14, 450, 270, 70, 50);
+        num14.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num14.setForeground(Color.RED);
 
         num13.setText("1");
-        num13.setBounds(450, 170, 70, 50);
-        num13.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num13, 450, 170, 70, 50);
+        num13.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num13.setForeground(Color.RED);
 
         num12.setText("0");
-        num12.setBounds(450, 460, 70, 50);
-        num12.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num12, 450, 460, 70, 50);
+        num12.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num12.setForeground(Color.RED);
 
-
         num11.setText("1");
-        num11.setBounds(450, 70, 70, 50);
-        num11.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num11, 450, 70, 70, 50);
+        num11.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
+        
         num10.setText("3");
-        num10.setBounds(450, 360, 70, 50);
-        num10.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num10, 450, 360, 70, 50);
+        num10.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num10.setForeground(Color.RED);
+        
         num9.setText("0");
-        num9.setBounds(350, 360, 70, 50);
-        num9.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num9, 350, 360, 70, 50);
+        num9.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num9.setForeground(Color.RED);
 
         num7.setText("0");
-        num7.setBounds(30, 260, 70, 50);
-        num7.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num7, 30, 260, 70, 50);
+        num7.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num7.setForeground(Color.RED);
+        
         num6.setText("");
-        num6.setBounds(230, 410, 70, 50);
-        num6.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num6, 230, 410, 70, 50);
+        num6.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num6.setForeground(Color.RED);
+        
         num5.setText("");
-        num5.setBounds(230, 310, 70, 50);
-        num5.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num5, 230, 310, 70, 50);
+        num5.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num5.setForeground(Color.YELLOW);
+        
         num4.setText("");
-        num4.setBounds(230, 210, 70, 50);
-        num4.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num4, 230, 210, 70, 50);
+        num4.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num4.setForeground(Color.BLACK);
+        
         num3.setText("");
-        num3.setBounds(230, 110, 70, 50);
-        num3.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num3, 230, 110, 70, 50);
+        num3.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num3.setForeground(Color.cyan);
+        
         num2.setText("");
-        num2.setBounds(230, 10, 70, 50);
-        num2.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num2, 230, 10, 70, 50);
+        num2.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num2.setForeground(Color.orange);
+        
         num1.setText("0");
-        num1.setBounds(30, 60, 70, 50);
-        num1.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(num1, 30, 60, 70, 50);
+        num1.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         num1.setForeground(Color.BLUE);
 
         numMin.setText("10");
-        numMin.setBounds(330, 60, 70, 50);
-        numMin.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(numMin, 330, 60, 70, 50);
+        numMin.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         numMin.setForeground(Color.BLUE);
+        
         numMax.setText("50");
-        numMax.setBounds(430, 60, 70, 50);
-        numMax.setFont(new Font("", Font.BOLD, 40));
+        resolutionAdapter.scaleComponent(numMax, 430, 60, 70, 50);
+        numMax.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
         numMax.setForeground(Color.BLUE);
 
         JLabel label1 = new JLabel("(相似化)");
@@ -537,40 +582,53 @@ public class color extends JFrame {
         JLabel label10 = new JLabel("边缘大小");
         JLabel label12 = new JLabel("模糊");
 
-        label2x.setBounds(330, 10, 150, 50);
-        label2x.setFont(new Font("", Font.BOLD, 30));
-        label3x.setBounds(330, 110, 150, 50);
-        label3x.setFont(new Font("", Font.BOLD, 30));
-        label4x.setBounds(330, 210, 150, 50);
-        label4x.setFont(new Font("", Font.BOLD, 30));
-        label5x.setBounds(310, 310, 190, 50);
-        label5x.setFont(new Font("", Font.BOLD, 30));
-        label6x.setBounds(330, 410, 150, 50);
-        label6x.setFont(new Font("", Font.BOLD, 30));
+        resolutionAdapter.scaleComponent(label2x, 330, 10, 150, 50);
+        label2x.setFont(new Font("", Font.BOLD, (int)(30 * scale)));
+        
+        resolutionAdapter.scaleComponent(label3x, 330, 110, 150, 50);
+        label3x.setFont(new Font("", Font.BOLD, (int)(30 * scale)));
+        
+        resolutionAdapter.scaleComponent(label4x, 330, 210, 150, 50);
+        label4x.setFont(new Font("", Font.BOLD, (int)(30 * scale)));
+        
+        resolutionAdapter.scaleComponent(label5x, 310, 310, 190, 50);
+        label5x.setFont(new Font("", Font.BOLD, (int)(30 * scale)));
+        
+        resolutionAdapter.scaleComponent(label6x, 330, 410, 150, 50);
+        label6x.setFont(new Font("", Font.BOLD, (int)(30 * scale)));
 
-
-        label1.setBounds(30, 10, 490, 50);
-        label1.setFont(new Font("", Font.BOLD, 20));
-        label2.setBounds(30, 10, 200, 50);
-        label2.setFont(new Font("", Font.BOLD, 35));
-        label3.setBounds(30, 110, 200, 50);
-        label3.setFont(new Font("", Font.BOLD, 33));
-        label4.setBounds(30, 210, 200, 50);
-        label4.setFont(new Font("", Font.BOLD, 25));
-        label5.setBounds(45, 310, 200, 50);
-        label5.setFont(new Font("", Font.BOLD, 40));
-        label6.setBounds(30, 410, 200, 50);
-        label6.setFont(new Font("", Font.BOLD, 21));
-        label7.setBounds(30, 210, 190, 50);
-        label7.setFont(new Font("", Font.BOLD, 20));
-        label8.setBounds(20, 350, 230, 50);
-        label8.setFont(new Font("", Font.BOLD, 22));
-        label9.setBounds(350, 320, 90, 50);
-        label9.setFont(new Font("", Font.BOLD, 15));
-        label10.setBounds(450, 320, 90, 50);
-        label10.setFont(new Font("", Font.BOLD, 15));
-        label12.setBounds(450, 420, 90, 50);
-        label12.setFont(new Font("", Font.BOLD, 17));
+        resolutionAdapter.scaleComponent(label1, 30, 10, 490, 50);
+        label1.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
+        
+        resolutionAdapter.scaleComponent(label2, 30, 10, 200, 50);
+        label2.setFont(new Font("", Font.BOLD, (int)(35 * scale)));
+        
+        resolutionAdapter.scaleComponent(label3, 30, 110, 200, 50);
+        label3.setFont(new Font("", Font.BOLD, (int)(33 * scale)));
+        
+        resolutionAdapter.scaleComponent(label4, 30, 210, 200, 50);
+        label4.setFont(new Font("", Font.BOLD, (int)(25 * scale)));
+        
+        resolutionAdapter.scaleComponent(label5, 45, 310, 200, 50);
+        label5.setFont(new Font("", Font.BOLD, (int)(40 * scale)));
+        
+        resolutionAdapter.scaleComponent(label6, 30, 410, 200, 50);
+        label6.setFont(new Font("", Font.BOLD, (int)(21 * scale)));
+        
+        resolutionAdapter.scaleComponent(label7, 30, 210, 190, 50);
+        label7.setFont(new Font("", Font.BOLD, (int)(20 * scale)));
+        
+        resolutionAdapter.scaleComponent(label8, 20, 350, 230, 50);
+        label8.setFont(new Font("", Font.BOLD, (int)(22 * scale)));
+        
+        resolutionAdapter.scaleComponent(label9, 350, 320, 90, 50);
+        label9.setFont(new Font("", Font.BOLD, (int)(15 * scale)));
+        
+        resolutionAdapter.scaleComponent(label10, 450, 320, 90, 50);
+        label10.setFont(new Font("", Font.BOLD, (int)(15 * scale)));
+        
+        resolutionAdapter.scaleComponent(label12, 450, 420, 90, 50);
+        label12.setFont(new Font("", Font.BOLD, (int)(17 * scale)));
 
         panel4th.add(num11);
         panel4th.add(num13);
